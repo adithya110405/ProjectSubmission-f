@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages - FYP Manager</title>
+  <link rel="stylesheet" href="student.css">
+  <script>
+    function navigateTo(page) {
+      window.location.href = page;
+    }
+  </script>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>FYP Manager <span class="role">Student</span></h2>
+    <ul>
+      <li><button onclick="navigateTo('dashboard.html')">Dashboard</button></li>
+      <li><button onclick="navigateTo('team.html')">Team</button></li>
+      <li><button onclick="navigateTo('project.html')">Project Submission</button></li>
+      <li><button onclick="navigateTo('guide.html')">Guide Preferences</button></li>
+      <li><button class="active" onclick="navigateTo('messages.html')">Messages</button></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <header>
+      <h3>Messages</h3>
+    </header>
+
+    <div class="messages-box">
+      <h4>Communication with Guide</h4>
+      <div class="empty-chat">
+        <div class="chat-icon">💬</div>
+        <p>No messages yet. Start a conversation with your guide!</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

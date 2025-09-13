@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Management - FYP Manager</title>
+  <link rel="stylesheet" href="student.css">
+  <script>
+    function navigateTo(page) {
+      window.location.href = page;
+    }
+  </script>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>FYP Manager <span class="role">Student</span></h2>
+    <ul>
+      <li><button onclick="navigateTo('dashboard.html')">Dashboard</button></li>
+      <li><button class="active" onclick="navigateTo('team.html')">Team</button></li>
+      <li><button onclick="navigateTo('project.html')">Project Submission</button></li>
+      <li><button onclick="navigateTo('guide.html')">Guide Preferences</button></li>
+      <li><button onclick="navigateTo('messages.html')">Messages</button></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <header>
+      <h3>Team Management</h3>
+    </header>
+
+    <!-- Add Team Member -->
+    <div class="form-box">
+      <h4>Add Team Member</h4>
+      <form>
+        <label>Name</label>
+        <input type="text" placeholder="Enter name">
+
+        <label>Email</label>
+        <input type="email" placeholder="Enter email">
+
+        <label>Phone</label>
+        <input type="text" placeholder="Enter phone number">
+
+        <button type="button">Add Member</button>
+      </form>
+    </div>
+
+    <!-- Current Team -->
+    <div class="team-box">
+      <h4>Current Team</h4>
+      <div class="member">
+        <p><b>John Doe</b> <span>(Team Leader)</span></p>
+        <p>js@gmail.com</p>
+      </div>
+      <p class="note">No team members added yet. Add your teammates to get started!</p>
+    </div>
+  </div>
+</body>
+</html>

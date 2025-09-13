@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - FYP Manager</title>
+  <link rel="stylesheet" href="student.css">
+  <script>
+    function navigateTo(page) {
+      window.location.href = page;
+    }
+  </script>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>FYP Manager <span class="role">Student</span></h2>
+    <ul>
+      <li><button class="active" onclick="navigateTo('dashboard.html')">Dashboard</button></li>
+      <li><button onclick="navigateTo('team.html')">Team</button></li>
+      <li><button onclick="navigateTo('project.html')">Project Submission</button></li>
+      <li><button onclick="navigateTo('guide.html')">Guide Preferences</button></li>
+      <li><button onclick="navigateTo('messages.html')">Messages</button></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <header>
+      <h3>Welcome back, John Doe!</h3>
+      <div class="status-tag">Project Approved</div>
+    </header>
+
+    <!-- Top Stats -->
+    <div class="stats">
+      <div class="card">
+        <h4>Team Members</h4>
+        <p>1</p>
+      </div>
+      <div class="card">
+        <h4>Project Status</h4>
+        <p class="approved">Approved</p>
+      </div>
+      <div class="card">
+        <h4>Reviews Completed</h4>
+        <p>2/3</p>
+      </div>
+      <div class="card">
+        <h4>Average Score</h4>
+        <p class="score">86.5%</p>
+      </div>
+    </div>
+
+    <!-- Project Status -->
+    <div class="project-box">
+      <h4>Project Status</h4>
+      <p><b>Project Title:</b> Smart Campus Navigation System</p>
+      <p><b>Assigned Guide:</b> Dr. Sarah Smith</p>
+      <p><b>Next Review:</b> May 25, 2024</p>
+      <div class="progress-bar">
+        <div class="progress" style="width: 67%;"></div>
+      </div>
+      <p class="progress-text">67% Complete</p>
+    </div>
+
+    <!-- Review Timeline -->
+    <div class="timeline">
+      <h4>Review Timeline</h4>
+      <div class="review green">
+        <h5>First Review <span>2024-03-15</span></h5>
+        <p><b>85/100</b> – Good progress on the initial implementation.</p>
+      </div>
+      <div class="review green">
+        <h5>Second Review <span>2024-04-20</span></h5>
+        <p><b>88/100</b> – Excellent development progress.</p>
+      </div>
+      <div class="review orange">
+        <h5>Final Review <span>2024-05-25</span></h5>
+        <p>Pending...</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

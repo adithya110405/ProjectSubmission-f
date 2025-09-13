@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Submission - FYP Manager</title>
+  <link rel="stylesheet" href="student.css">
+  <script>
+    function navigateTo(page) {
+      window.location.href = page;
+    }
+  </script>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>FYP Manager <span class="role">Student</span></h2>
+    <ul>
+      <li><button onclick="navigateTo('dashboard.html')">Dashboard</button></li>
+      <li><button onclick="navigateTo('team.html')">Team</button></li>
+      <li><button class="active" onclick="navigateTo('project.html')">Project Submission</button></li>
+      <li><button onclick="navigateTo('guide.html')">Guide Preferences</button></li>
+      <li><button onclick="navigateTo('messages.html')">Messages</button></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <header>
+      <h3>Project Submission</h3>
+    </header>
+
+    <div class="form-box">
+      <h4>Submit Your Project</h4>
+
+      <label>Project Title</label>
+      <input type="text" placeholder="Enter your project title">
+
+      <label>Project Description</label>
+      <textarea placeholder="Describe your project in detail..."></textarea>
+
+      <label>Upload Documents</label>
+      <div class="upload-box">
+        <p>Drag and drop files here, or click to browse</p>
+        <small>Supported formats: PDF, DOC, DOCX (Max 10MB)</small>
+        <input type="file" multiple>
+      </div>
+
+      <button type="button">Submit Project</button>
+    </div>
+  </div>
+</body>
+</html>

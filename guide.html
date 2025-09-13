@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guide Preferences - FYP Manager</title>
+  <link rel="stylesheet" href="student.css">
+  <script>
+    function navigateTo(page) {
+      window.location.href = page;
+    }
+  </script>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>FYP Manager <span class="role">Student</span></h2>
+    <ul>
+      <li><button onclick="navigateTo('dashboard.html')">Dashboard</button></li>
+      <li><button onclick="navigateTo('team.html')">Team</button></li>
+      <li><button onclick="navigateTo('project.html')">Project Submission</button></li>
+      <li><button class="active" onclick="navigateTo('guide.html')">Guide Preferences</button></li>
+      <li><button onclick="navigateTo('messages.html')">Messages</button></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <header>
+      <h3>Guide Preferences</h3>
+    </header>
+
+    <!-- Select Preferences -->
+    <div class="form-box">
+      <h4>Select Your Guide Preferences</h4>
+      <p>Choose 3 guides in order of preference</p>
+
+      <label>Preference 1</label>
+      <select>
+        <option>Select a guide</option>
+        <option>Dr. Sarah Smith - Machine Learning & AI</option>
+        <option>Dr. Emily Brown - Mobile App Development</option>
+        <option>Dr. Lisa Garcia - Cybersecurity</option>
+        <option>Prof. Michael Johnson - Web Development</option>
+        <option>Prof. David Wilson - Data Science</option>
+        <option>Prof. James Taylor - Blockchain Technology</option>
+      </select>
+
+      <label>Preference 2</label>
+      <select>
+        <option>Select a guide</option>
+        <option>Dr. Sarah Smith - Machine Learning & AI</option>
+        <option>Dr. Emily Brown - Mobile App Development</option>
+        <option>Dr. Lisa Garcia - Cybersecurity</option>
+        <option>Prof. Michael Johnson - Web Development</option>
+        <option>Prof. David Wilson - Data Science</option>
+        <option>Prof. James Taylor - Blockchain Technology</option>
+      </select>
+
+      <label>Preference 3</label>
+      <select>
+        <option>Select a guide</option>
+        <option>Dr. Sarah Smith - Machine Learning & AI</option>
+        <option>Dr. Emily Brown - Mobile App Development</option>
+        <option>Dr. Lisa Garcia - Cybersecurity</option>
+        <option>Prof. Michael Johnson - Web Development</option>
+        <option>Prof. David Wilson - Data Science</option>
+        <option>Prof. James Taylor - Blockchain Technology</option>
+      </select>
+
+      <button type="button">Save Preferences</button>
+    </div>
+
+    <!-- Available Guides -->
+    <div class="guides-list">
+      <h4>Available Guides</h4>
+      <div class="grid">
+        <div class="guide-card">Dr. Sarah Smith <br><small>Machine Learning & AI</small></div>
+        <div class="guide-card">Prof. Michael Johnson <br><small>Web Development</small></div>
+        <div class="guide-card">Dr. Emily Brown <br><small>Mobile App Development</small></div>
+        <div class="guide-card">Prof. David Wilson <br><small>Data Science</small></div>
+        <div class="guide-card">Dr. Lisa Garcia <br><small>Cybersecurity</small></div>
+        <div class="guide-card">Prof. James Taylor <br><small>Blockchain Technology</small></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
