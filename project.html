@@ -1,51 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project Submission - FYP Manager</title>
-  <link rel="stylesheet" href="student.css">
-  <script>
-    function navigateTo(page) {
-      window.location.href = page;
-    }
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Submission - FYP Manager</title>
+<style>
+  body { font-family: Arial, sans-serif; display: flex; }
+  .sidebar { width: 200px; background: #003366; color: #fff; padding: 20px; min-height: 100vh; }
+  .sidebar h2 { font-size: 18px; margin-bottom: 20px; }
+  .sidebar button { display: block; width: 100%; margin: 5px 0; padding: 8px; background: #0055aa; color: #fff; border: none; cursor: pointer; }
+  .sidebar button.active { background: #ffcc00; color: #000; }
+  .main-content { flex: 1; padding: 20px; }
+  .form-box, .project-box { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+  .project-item { margin-bottom: 10px; padding: 10px; border-bottom: 1px solid #eee; }
+  .pending { color: orange; } .approved { color: green; } .rejected { color: red; }
+</style>
 </head>
 <body>
-  <div class="sidebar">
-    <h2>FYP Manager <span class="role">Student</span></h2>
-    <ul>
-      <li><button onclick="navigateTo('dashboard.html')">Dashboard</button></li>
-      <li><button onclick="navigateTo('team.html')">Team</button></li>
-      <li><button class="active" onclick="navigateTo('project.html')">Project Submission</button></li>
-      <li><button onclick="navigateTo('guide.html')">Guide Preferences</button></li>
-      <li><button onclick="navigateTo('messages.html')">Messages</button></li>
-    </ul>
-  </div>
 
-  <div class="main-content">
-    <header>
-      <h3>Project Submission</h3>
-    </header>
+<div class="sidebar">
+  <h2>FYP Manager <span class="role">Student</span></h2>
+  <button onclick="navigateTo('dashboard.html')">Dashboard</button>
+  <button onclick="navigateTo('team.html')">Team</button>
+  <button class="active" onclick="navigateTo('project.html')">Project Submission</button>
+  <button onclick="navigateTo('guide.html')">Guide Preferences</button>
+  <button onclick="navigateTo('messages.html')">Messages</button>
+</div>
 
-    <div class="form-box">
-      <h4>Submit Your Project</h4>
+<div class="main-content">
+  <header><h3>Project Submission</h3></header>
 
+  <div class="form-box">
+    <h4>Submit Your Project</h4>
+    <form id="projectForm">
       <label>Project Title</label>
-      <input type="text" placeholder="Enter your project title">
+      <input type="text" id="title" placeholder="Enter your project title" required>
 
       <label>Project Description</label>
-      <textarea placeholder="Describe your project in detail..."></textarea>
+      <textarea id="description" placeholder="Describe your project in detail..." required></textarea>
 
       <label>Upload Documents</label>
-      <div class="upload-box">
-        <p>Drag and drop files here, or click to browse</p>
-        <small>Supported formats: PDF, DOC, DOCX (Max 10MB)</small>
-        <input type="file" multiple>
-      </div>
+      <input type="file" id="files" multiple>
 
-      <button type="button">Submit Project</button>
-    </div>
+      <button type="submit">Submit Project</button>
+    </form>
   </div>
+
+  <div class="project-box">
+    <h4>Submitted Projects</h4>
+    <div id="projectList">Loading projects...</div>
+  </div>
+</div>
+
+<script>
+function navigateTo(page) { window.location.href = page; }
+
+async function loadProjects() {
+  try {
+    const res = await fetch("http://127.0.0.1:5000/api/projects");
+    const projects = await res.json();
+    const list = document.getElementById("projectList");
+    list.innerHTML = "";
+
+    if (!projects.length) {
+      list.innerHTML = "<p>No projects submitted yet.</p>";
+      return;
+    }
+
+    projects.forEach(p => {
+      const div = document.createElement("div");
+      div.classList.add("project-item");
+      div.innerHTML = `
+        <p><b>${p.title}</b></p>
+        <p>${p.description}</p>
+        <p>Status: <span class="${p.status?.toLowerCase() || 'pending'}">${p.status || "Pending"}</span></p>
+        ${p.files && p.files.length ? '<p>Files: ' + p.files.map(f => `<a href="http://127.0.0.1:5000/uploads/${f}" target="_blank">${f.split('-').slice(1).join('-')}</a>`).join(', ') + '</p>' : ''}
+      `;
+      list.appendChild(div);
+    });
+  } catch (err) {
+    document.getElementById("projectList").innerHTML = "<p>⚠️ Could not load projects</p>";
+  }
+}
+
+async function addProject(event) {
+  event.preventDefault();
+  const formData = new FormData();
+  formData.append('title', document.getElementById('title').value);
+  formData.append('description', document.getElementById('description').value);
+
+  const files = document.getElementById('files').files;
+  for (let i = 0; i < files.length; i++) {
+    formData.append('files', files[i]);
+  }
+
+  try {
+    const res = await fetch("http://127.0.0.1:5000/api/projects", {
+      method: "POST",
+      body: formData
+    });
+    if (!res.ok) throw new Error("Failed to submit project");
+    document.getElementById("projectForm").reset();
+    loadProjects();
+    alert("Project submitted!");
+  } catch (err) {
+    alert("⚠️ Error submitting project. Make sure backend is running.");
+  }
+}
+
+document.getElementById("projectForm").addEventListener("submit", addProject);
+window.onload = loadProjects;
+</script>
+
 </body>
 </html>
